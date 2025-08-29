@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML Fundamentals | Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #121212; color: #eaeaea; }
+    .navbar { background: #1f1f1f !important; }
+    .content { padding: 100px 20px; }
+    pre { background: #1e1e1e; padding: 15px; border-radius: 8px; color: #ef4444; }
+    footer { background: #1a1a1a; color: #bbb; padding: 20px 0; text-align: center; }
+    .text-red { color: #ef4444; }
+    .example-output { 
+      background: #2a2a2a; 
+      padding: 15px; 
+      border-radius: 8px; 
+      border-left: 4px solid #ef4444; 
+      margin: 15px 0; 
+    }
+    .card { 
+      background: #1f1f1f; 
+      border: 1px solid #333; 
+      color: #eaeaea; 
+    }
+    .card-header { 
+      background: #2a2a2a; 
+      border-bottom: 1px solid #333; 
+    }
+    table { color: #eaeaea; }
+    .table-dark { 
+      --bs-table-bg: #1f1f1f; 
+      --bs-table-border-color: #333; 
+    }
+    .form-control, .form-select {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #eaeaea;
+    }
+    .form-control:focus, .form-select:focus {
+      background: #1e1e1e;
+      border-color: #ef4444;
+      box-shadow: 0 0 0 0.2rem rgba(239, 68, 68, 0.25);
+      color: #eaeaea;
+    }
+    .btn-primary {
+      background: #ef4444;
+      border-color: #ef4444;
+    }
+    .btn-primary:hover {
+      background: #dc2626;
+      border-color: #dc2626;
+    }
+
+    .html-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #ef4444, #dc2626);
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      margin-right: 10px;
+      box-shadow: 0 2px 10px rgba(239, 68, 68, 0.3);
+    }
+
+    .html-logo-large {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      margin-right: 15px;
+    }
+
+    /* Fixed visibility issues */
+    .summary-card-text {
+      color: #eaeaea !important; /* Changed from text-white to match body text */
+    }
+
+    .example-output ul li,
+    .example-output ol li,
+    .example-output dl dt,
+    .example-output dl dd {
+      color: #eaeaea; /* Ensure list items are visible */
+    }
+
+    .example-output code {
+      background: #1a1a1a;
+      color: #f8c555;
+      padding: 2px 4px;
+      border-radius: 3px;
+      font-size: 0.875em;
+    }
+
+    /* Improve link visibility in examples */
+    .example-output a {
+      color: #ef4444 !important;
+      text-decoration: underline;
+    }
+
+    .example-output a:hover {
+      color: #dc2626 !important;
+    }
+
+    /* Better contrast for table headers */
+    .table-dark th {
+      background-color: #2a2a2a;
+      color: #eaeaea;
+      border-color: #444;
+    }
+
+    /* Improve form label visibility */
+    .form-label {
+      color: #eaeaea;
+      font-weight: 500;
+    }
+
+    /* Fix placeholder text visibility */
+    .form-control::placeholder {
+      color: #888;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+      <div class="html-logo">H5</div>
+      Portfolio
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#structure">Structure</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#text">Text</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#links">Links</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#lists">Lists</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#tables">Tables</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#forms">Forms</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container content">
+  <h1 class="fw-bold text-red mb-4 d-flex align-items-center">
+    <div class="html-logo html-logo-large">H5</div>
+    HTML Fundamentals
+  </h1>
+  <p class="lead mb-5">
+    HTML (HyperText Markup Language) is the foundation of web development. 
+    It structures web pages using tags and provides semantic meaning to content.
+    This demonstration covers essential HTML elements and their proper usage.
+  </p>
+
+  <!-- Document Structure -->
+  <section id="structure" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Document Structure
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Every HTML document needs a proper structure to be valid and work correctly across all browsers. 
+          The DOCTYPE declaration tells the browser which version of HTML to use, while the html, head, and body 
+          elements organize your content. The head contains metadata that browsers and search engines use, 
+          but visitors don't see directly.
+        </p>
+        
+        <pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="en"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Page Title&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;!-- Your content goes here --&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+        
+        <div class="example-output">
+          <strong>Key Components:</strong> 
+          <ul class="mb-0">
+            <li><code>&lt;!DOCTYPE html&gt;</code> - Declares this as HTML5</li>
+            <li><code>&lt;html&gt;</code> - Root element containing all content</li>
+            <li><code>&lt;head&gt;</code> - Contains metadata (not visible to users)</li>
+            <li><code>&lt;body&gt;</code> - Contains all visible content</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Text Elements -->
+  <section id="text" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Headings and Text
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Headings create a hierarchy that helps users and search engines understand your content structure. 
+          Use H1 for your main title, H2 for major sections, and so on. Text formatting elements like 
+          strong and em add meaning (not just styling) - strong indicates importance, while em shows emphasis. 
+          This semantic meaning helps screen readers and other assistive technologies.
+        </p>
+        
+        <h5>Heading Hierarchy</h5>
+        <pre>&lt;h1&gt;Main Title (Most Important)&lt;/h1&gt;
+&lt;h2&gt;Section Title&lt;/h2&gt;
+&lt;h3&gt;Subsection Title&lt;/h3&gt;
+&lt;h4&gt;Sub-subsection Title&lt;/h4&gt;
+&lt;h5&gt;Minor Heading&lt;/h5&gt;
+&lt;h6&gt;Smallest Heading&lt;/h6&gt;</pre>
+        
+        <div class="example-output">
+          <h1 class="h1">Main Title (H1)</h1>
+          <h2 class="h2">Section Title (H2)</h2>
+          <h3 class="h3">Subsection Title (H3)</h3>
+          <h4 class="h4">Sub-subsection Title (H4)</h4>
+          <h5 class="h5">Minor Heading (H5)</h5>
+          <h6 class="h6">Smallest Heading (H6)</h6>
+        </div>
+
+        <h5 class="mt-4">Text Formatting</h5>
+        <pre>&lt;p&gt;Regular paragraph text.&lt;/p&gt;
+&lt;p&gt;Text with &lt;strong&gt;strong emphasis&lt;/strong&gt; and &lt;em&gt;italic emphasis&lt;/em&gt;.&lt;/p&gt;
+&lt;p&gt;You can also use &lt;b&gt;bold&lt;/b&gt; and &lt;i&gt;italic&lt;/i&gt; for styling.&lt;/p&gt;</pre>
+        
+        <div class="example-output">
+          <p>Regular paragraph text.</p>
+          <p>Text with <strong>strong emphasis</strong> and <em>italic emphasis</em>.</p>
+          <p>You can also use <b>bold</b> and <i>italic</i> for styling.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Links -->
+  <section id="links" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Links and Navigation
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Links are what make the web "worldwide" - they connect pages and resources together. 
+          The anchor tag (a) can link to other websites, email addresses, phone numbers, or sections within 
+          the same page. Using descriptive link text helps users understand where they're going and 
+          improves accessibility for screen reader users.
+        </p>
+        
+        <pre>&lt;!-- External link --&gt;
+&lt;a href="https://www.w3schools.com"&gt;Visit W3Schools&lt;/a&gt;</pre>
+        
+        <div class="example-output">
+          <a href="https://www.w3schools.com">Visit W3Schools</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lists -->
+  <section id="lists" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Lists
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Lists organize related information in a structured way. Use unordered lists (ul) for items where 
+          order doesn't matter, like features or ingredients. Use ordered lists (ol) when sequence is important, 
+          like instructions or rankings. Definition lists (dl) are perfect for glossaries, FAQs, or any 
+          term-definition pairs.
+        </p>
+        
+        <div class="row">
+          <div class="col-md-6">
+            <h5>Unordered List</h5>
+            <pre>&lt;ul&gt;
+    &lt;li&gt;First item&lt;/li&gt;
+    &lt;li&gt;Second item&lt;/li&gt;
+    &lt;li&gt;Third item&lt;/li&gt;
+&lt;/ul&gt;</pre>
+            <div class="example-output">
+              <ul>
+                <li>First item</li>
+                <li>Second item</li>
+                <li>Third item</li>
+              </ul>
+            </div>
+          </div>
+          <div class="col-md-6">
+            <h5>Ordered List</h5>
+            <pre>&lt;ol&gt;
+    &lt;li&gt;Step one&lt;/li&gt;
+    &lt;li&gt;Step two&lt;/li&gt;
+    &lt;li&gt;Step three&lt;/li&gt;
+&lt;/ol&gt;</pre>
+            <div class="example-output">
+              <ol>
+                <li>Step one</li>
+                <li>Step two</li>
+                <li>Step three</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+
+        <h5 class="mt-4">Definition List</h5>
+        <pre>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</pre>
+        <div class="example-output">
+          <dl>
+            <dt><strong>HTML</strong></dt>
+            <dd>HyperText Markup Language</dd>
+            <dt><strong>CSS</strong></dt>
+            <dd>Cascading Style Sheets</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tables -->
+  <section id="tables" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Tables
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Tables display data in rows and columns, perfect for comparing information or showing relationships. 
+          Always use proper table structure with thead for headers and tbody for data - this helps screen readers 
+          navigate the table correctly. Table headers (th) should describe what's in each column or row, 
+          making your data accessible to all users.
+        </p>
+        
+        <pre>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Name&lt;/th&gt;
+            &lt;th&gt;Age&lt;/th&gt;
+            &lt;th&gt;City&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John Doe&lt;/td&gt;
+            &lt;td&gt;30&lt;/td&gt;
+            &lt;td&gt;New York&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Jane Smith&lt;/td&gt;
+            &lt;td&gt;25&lt;/td&gt;
+            &lt;td&gt;London&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</pre>
+        
+        <div class="example-output">
+          <table class="table table-dark table-striped">
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Age</th>
+                <th>City</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Hridaya Pachhai Chettri</td>
+                <td>21</td>
+                <td>Hakim Chowk</td>
+              </tr>
+              <tr>
+                <td>Manita Bhujel</td>
+                <td>19</td>
+                <td>Jhapa</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Forms -->
+  <section id="forms" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          Forms
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Forms collect user input and send it to a server for processing. Every form control should have a 
+          label that describes its purpose - this is crucial for accessibility. Different input types 
+          (text, email, password) help browsers provide appropriate keyboards on mobile devices and can 
+          trigger built-in validation. Always include helpful labels and consider adding placeholder text.
+        </p>
+        
+        <pre>&lt;form action="/submit" method="post"&gt;
+    &lt;label for="name"&gt;Name:&lt;/label&gt;
+    &lt;input type="text" id="name" name="name" required&gt;
+    
+    &lt;label for="email"&gt;Email:&lt;/label&gt;
+    &lt;input type="email" id="email" name="email" required&gt;
+    
+    &lt;label for="message"&gt;Message:&lt;/label&gt;
+    &lt;textarea id="message" name="message" rows="4"&gt;&lt;/textarea&gt;
+    
+    &lt;input type="submit" value="Send Message"&gt;
+&lt;/form&gt;</pre>
+        
+        <div class="example-output">
+          <form>
+            <div class="mb-3">
+              <label for="name" class="form-label">Name:</label>
+              <input type="text" class="form-control" id="name" name="name" required>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email:</label>
+              <input type="email" class="form-control" id="email" name="email" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message:</label>
+              <textarea class="form-control" id="message" name="message" rows="4"></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Semantic Elements -->
+  <section class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-red">
+          HTML5 Semantic Elements
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Semantic elements describe the meaning of content, not just its appearance. These elements help 
+          search engines understand your page structure, make your site more accessible to screen readers, 
+          and create cleaner, more maintainable code. Use header for page/section tops, nav for navigation, 
+          main for primary content, and footer for page bottoms.
+        </p>
+        
+        <pre>&lt;header&gt;
+    &lt;h1&gt;Website Title&lt;/h1&gt;
+    &lt;nav&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#home"&gt;Home&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#about"&gt;About&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+    &lt;article&gt;
+        &lt;h2&gt;Article Title&lt;/h2&gt;
+        &lt;p&gt;Article content...&lt;/p&gt;
+    &lt;/article&gt;
+    
+    &lt;aside&gt;
+        &lt;h3&gt;Related Links&lt;/h3&gt;
+        &lt;p&gt;Sidebar content...&lt;/p&gt;
+    &lt;/aside&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+    &lt;p&gt;&copy; 2025 University Website&lt;/p&gt;
+&lt;/footer&gt;</pre>
+        
+        <div class="example-output">
+          <p><strong>Semantic elements and their purposes:</strong></p>
+          <div class="row">
+            <div class="col-md-6">
+              <ul class="mb-0">
+                <li><code>&lt;header&gt;</code> - Page/section header</li>
+                <li><code>&lt;nav&gt;</code> - Navigation links</li>
+                <li><code>&lt;main&gt;</code> - Main content area</li>
+                <li><code>&lt;article&gt;</code> - Self-contained content</li>
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="mb-0">
+                <li><code>&lt;section&gt;</code> - Thematic content group</li>
+                <li><code>&lt;aside&gt;</code> - Sidebar content</li>
+                <li><code>&lt;footer&gt;</code> - Page/section footer</li>
+                <li><code>&lt;figure&gt;</code> - Self-contained media</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="mb-5">
+    <div class="card border-0" style="background: linear-gradient(135deg, #1f1f1f, #2a2a2a);">
+      <div class="card-body text-center">
+        <h2 class="text-red mb-4">
+          Understanding HTML
+        </h2>
+        <p class="lead mb-4">
+          HTML provides the <strong>semantic structure</strong> for web content, making it 
+          accessible to browsers, search engines, and assistive technologies.
+        </p>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(239, 68, 68, 0.1); border-radius: 8px;">
+              <h5>Structure</h5>
+              <p class="small summary-card-text mb-0">HTML elements create document structure and hierarchy, organizing content in a meaningful way that browsers and assistive technologies can understand.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(239, 68, 68, 0.1); border-radius: 8px;">
+              <h5>Accessibility</h5>
+              <p class="small summary-card-text mb-0">Semantic HTML improves accessibility for all users, especially those using screen readers, keyboard navigation, or other assistive technologies.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(239, 68, 68, 0.1); border-radius: 8px;">
+              <h5>SEO</h5>
+              <p class="small summary-card-text mb-0">Proper HTML structure helps search engines understand and index your content, improving your site's visibility in search results.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <p class="mb-0">
+      HTML Fundamentals Demonstration - Understanding the building blocks of the web
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

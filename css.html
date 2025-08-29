@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS | Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      background: #121212; 
+      color: #eaeaea; 
+    }
+    .navbar { 
+      background: #1f1f1f !important; 
+    }
+    .content { 
+      padding: 100px 20px; 
+    }
+    pre { 
+      background: #1e1e1e; 
+      padding: 15px; 
+      border-radius: 8px; 
+      color: #0dcaf0; 
+    }
+    footer { 
+      background: #1a1a1a; 
+      color: #bbb; 
+      padding: 20px 0; 
+      text-align: center; 
+    }
+    .text-cyan { 
+      color: #0dcaf0; 
+    }
+    .example-output { 
+      background: #2a2a2a; 
+      padding: 15px; 
+      border-radius: 8px; 
+      border-left: 4px solid #0dcaf0; 
+      margin: 15px 0; 
+    }
+    .card { 
+      background: #1f1f1f; 
+      border: 1px solid #333; 
+      color: #eaeaea; 
+    }
+    .card-header { 
+      background: #2a2a2a; 
+      border-bottom: 1px solid #333; 
+    }
+
+    .css-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #1572b6, #0a5a9c);
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 18px;
+      margin-right: 10px;
+      box-shadow: 0 2px 10px rgba(21, 114, 182, 0.3);
+    }
+
+    .css-logo-large {
+      width: 60px;
+      height: 60px;
+      font-size: 24px;
+      margin-right: 15px;
+    }
+
+    /* Demo Styles for Examples */
+    .demo-box {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    .selector-demo h2 {
+      color: #0dcaf0;
+      font-size: 28px;
+    }
+
+    .selector-demo p {
+      color: #ffffff;
+      font-size: 16px;
+    }
+
+    .selector-demo .highlight {
+      background: #ffc107;
+      color: #1e1e1e;
+      padding: 5px 10px;
+      border-radius: 4px;
+    }
+
+    .layout-demo {
+      background: #1e1e1e;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+
+    .flex-container {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .flex-item {
+      background: linear-gradient(45deg, #0dcaf0, #0a58ca);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+      flex: 1;
+    }
+
+    .grid-container {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 10px 0;
+    }
+
+    .grid-item {
+      background: linear-gradient(45deg, #6f42c1, #0d6efd);
+      color: white;
+      padding: 15px;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .animation-demo {
+      width: 100px;
+      height: 100px;
+      background: linear-gradient(45deg, #ff6b6b, #feca57);
+      border-radius: 50%;
+      margin: 20px auto;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+
+    .hover-demo {
+      background: #dc3545;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      display: inline-block;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .hover-demo:hover {
+      background: #198754;
+      transform: scale(1.1);
+      box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+    }
+
+    .responsive-text {
+      font-size: 16px;
+      color: #ffffff;
+    }
+
+    @media (max-width: 768px) {
+      .responsive-text {
+        font-size: 14px;
+        color: #ffc107;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .responsive-text {
+        font-size: 12px;
+        color: #dc3545;
+      }
+    }
+
+    /* Additional visibility fixes */
+    .text-muted {
+      color: #ffffff !important;
+    }
+
+    .small.text-white {
+      color: #ffffff !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <div class="css-logo">C3</div>
+      Portfolio
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="#methods">Methods</a></li>
+        <li class="nav-item"><a class="nav-link" href="#selectors">Selectors</a></li>
+        <li class="nav-item"><a class="nav-link" href="#layout">Layout</a></li>
+        <li class="nav-item"><a class="nav-link" href="#animations">Animations</a></li>
+        <li class="nav-item"><a class="nav-link" href="#responsive">Responsive</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container content">
+  <h1 class="fw-bold text-cyan mb-4 d-flex align-items-center">
+    <div class="css-logo css-logo-large">C3</div>
+    CSS Fundamentals
+  </h1>
+  <p class="lead mb-5">CSS (Cascading Style Sheets) controls the visual presentation of HTML documents. It handles layout, colors, fonts, spacing, animations, and responsive design to create engaging user experiences.</p>
+
+  <!-- CSS Methods -->
+  <section id="methods" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-cyan">
+          Ways to Use CSS
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          CSS can be applied to HTML in three different ways. Inline CSS is applied directly to elements, 
+          internal CSS is placed in the head section, and external CSS uses separate files. External CSS 
+          is preferred for maintainability and reusability across multiple pages.
+        </p>
+        
+        <h5>Inline CSS</h5>
+        <pre>&lt;p style="color: red; font-size: 18px;"&gt;This text is red and larger.&lt;/p&gt;</pre>
+        <div class="example-output">
+          <p style="color: red; font-size: 18px; margin: 0;">This text is red and larger.</p>
+        </div>
+
+        <h5 class="mt-4">Internal CSS</h5>
+        <pre>&lt;style&gt;
+  h1 {
+    color: lightblue;
+    text-align: center;
+  }
+  p {
+    font-size: 18px;
+    color: white;
+  }
+&lt;/style&gt;</pre>
+        <div class="example-output">
+          <strong>Simple CSS Program:</strong> Internal CSS is placed in the head section and applies styles 
+          to all matching elements on the page. Perfect for single-page styling.
+        </div>
+
+        <h5 class="mt-4">External CSS</h5>
+        <pre>&lt;link rel="stylesheet" href="styles.css"&gt;
+
+/* In styles.css file */
+body {
+  background-color: #121212;
+  font-family: Arial, sans-serif;
+}</pre>
+        <div class="example-output">
+          <strong>Best Practice:</strong> External CSS files can be reused across multiple pages and keep 
+          HTML clean and organized.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSS Selectors -->
+  <section id="selectors" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-cyan">
+          Selectors & Properties
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          CSS selectors target specific HTML elements to apply styles. Element selectors target tags, 
+          class selectors use dots (.), and ID selectors use hashes (#). Classes can be reused on multiple 
+          elements, while IDs should be unique. Properties like color, font-size, and margin control appearance.
+        </p>
+        
+        <pre>/* Element Selector */
+h2 { color: cyan; font-size: 28px; }
+
+/* Class Selector */
+.highlight { background: yellow; color: black; }
+
+/* ID Selector */
+#header { text-align: center; }</pre>
+        
+        <div class="example-output">
+          <div class="selector-demo">
+            <h2>This heading uses element selector styling</h2>
+            <p>This paragraph has white text from element selector.</p>
+            <p class="highlight">This paragraph uses class selector for yellow highlight.</p>
+          </div>
+        </div>
+
+        <div class="example-output">
+          <strong>Simple Selector Program:</strong> Selectors let you target specific elements and apply 
+          consistent styling across your website.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSS Layout -->
+  <section id="layout" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-cyan">
+          Layout Systems
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          CSS provides powerful layout systems to organize content. Flexbox is perfect for one-dimensional 
+          layouts (rows or columns), while Grid excels at two-dimensional layouts. Both systems make 
+          responsive design easier and eliminate the need for complex positioning hacks.
+        </p>
+
+        <h5>Flexbox Layout</h5>
+        <pre>.flex-container {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}</pre>
+        <div class="layout-demo">
+          <div class="flex-container">
+            <div class="flex-item">Item 1</div>
+            <div class="flex-item">Item 2</div>
+            <div class="flex-item">Item 3</div>
+          </div>
+        </div>
+
+        <h5 class="mt-4">Grid Layout</h5>
+        <pre>.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}</pre>
+        <div class="layout-demo">
+          <div class="grid-container">
+            <div class="grid-item">Grid 1</div>
+            <div class="grid-item">Grid 2</div>
+            <div class="grid-item">Grid 3</div>
+          </div>
+        </div>
+
+        <div class="example-output">
+          <strong>Simple Layout Program:</strong> Modern CSS layout systems create flexible, responsive 
+          designs without complex calculations or positioning tricks.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CSS Animations -->
+  <section id="animations" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-cyan">
+          Animations & Effects
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          CSS animations bring websites to life without JavaScript. Keyframes define animation steps, 
+          while transitions create smooth changes between states. Hover effects respond to user interaction, 
+          providing immediate visual feedback that enhances user experience.
+        </p>
+
+        <h5>CSS Animation</h5>
+        <pre>@keyframes bounce {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+.animation-demo {
+  animation: bounce 2s infinite;
+}</pre>
+        <div class="layout-demo text-center">
+          <div class="animation-demo"></div>
+          <p class="small" style="color: #ffffff;">Bouncing circle animation</p>
+        </div>
+
+        <h5 class="mt-4">Hover Effects</h5>
+        <pre>.hover-demo:hover {
+  background: green;
+  transform: scale(1.1);
+  box-shadow: 0 5px 15px rgba(25, 135, 84, 0.4);
+}</pre>
+        <div class="layout-demo text-center">
+          <div class="hover-demo">Hover over me!</div>
+          <p class="small mt-2" style="color: #ffffff;">Try hovering over the button above</p>
+        </div>
+
+        <div class="example-output">
+          <strong>Simple Animation Program:</strong> CSS animations create engaging user experiences with 
+          smooth transitions and interactive feedback.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Responsive Design -->
+  <section id="responsive" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-cyan">
+          Responsive Design
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Responsive design adapts websites to different screen sizes using media queries. CSS can change 
+          styles based on screen width, device orientation, or other conditions. This ensures optimal 
+          viewing experience on desktop, tablet, and mobile devices without separate websites.
+        </p>
+
+        <pre>/* Desktop styles */
+.responsive-text {
+  font-size: 16px;
+  color: white;
+}
+
+/* Tablet styles */
+@media (max-width: 768px) {
+  .responsive-text {
+    font-size: 14px;
+    color: yellow;
+  }
+}
+
+/* Mobile styles */
+@media (max-width: 576px) {
+  .responsive-text {
+    font-size: 12px;
+    color: red;
+  }
+}</pre>
+
+        <div class="layout-demo">
+          <p class="responsive-text text-center">
+            <strong>Resize your browser window to see this text change color and size!</strong>
+          </p>
+          <div class="text-center">
+            <small style="color: #ffffff;">
+              Desktop: White 16px | Tablet: Yellow 14px | Mobile: Red 12px
+            </small>
+          </div>
+        </div>
+
+        <div class="example-output">
+          <strong>Simple Responsive Program:</strong> Media queries automatically adjust styles based on 
+          screen size, creating optimal experiences for all devices.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="mb-5">
+    <div class="card border-0" style="background: linear-gradient(135deg, #1f1f1f, #2a2a2a);">
+      <div class="card-body text-center">
+        <h2 class="text-cyan mb-4">
+          Understanding CSS
+        </h2>
+        <p class="lead mb-4">
+          CSS transforms plain HTML into <strong>visually appealing</strong> and <strong>interactive</strong> 
+          web experiences through styling, layout, and animation capabilities.
+        </p>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(13, 202, 240, 0.1); border-radius: 8px;">
+              <h5>Styling</h5>
+              <p class="small" style="color: #ffffff;">Control colors, fonts, spacing, and visual appearance of all HTML elements with precise property declarations.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(13, 202, 240, 0.1); border-radius: 8px;">
+              <h5>Layout</h5>
+              <p class="small" style="color: #ffffff;">Modern layout systems like Flexbox and Grid provide powerful tools for organizing content across different screen sizes.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(13, 202, 240, 0.1); border-radius: 8px;">
+              <h5>Interactivity</h5>
+              <p class="small" style="color: #ffffff;">Animations, transitions, and hover effects create engaging user interactions without requiring JavaScript.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <p>© 2025 Sulav Sapkota | CSS Section</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

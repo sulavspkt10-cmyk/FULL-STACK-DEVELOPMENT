@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portfolio | Sulav Sapkota</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #121212; color: #eaeaea; }
+    .navbar { background: #1f1f1f !important; }
+    .hero { background: linear-gradient(135deg, #0d6efd, #198754); color: white; padding: 120px 20px; text-align: center; }
+    footer { background: #1a1a1a; color: #bbb; padding: 20px 0; text-align: center; }
+  </style>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="index.html">
+      Portfolio
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="html.html">HTML</a></li>
+        <li class="nav-item"><a class="nav-link" href="css.html">CSS</a></li>
+        <li class="nav-item"><a class="nav-link" href="js.html">JavaScript</a></li>
+        <li class="nav-item"><a class="nav-link" href="bs.html">Bootstrap</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero">
+  <div class="container">
+    <h1 class="display-4 fw-bold">Hi, I'm <span class="text-warning">Sulav Sapkota</span></h1>
+    <div class="mb-4">
+      <div class="d-inline-block px-4 py-2 rounded-pill" style="background: rgba(255,255,255,0.2); border: 2px solid rgba(255,255,255,0.3);">
+        <strong>ASSIGNMENT: CET138 FULL STACK DEVELOPMENT</strong>
+      </div>
+    </div>
+    <p class="lead">This portfolio demonstrates my learning journey in full stack web development, showcasing the fundamental technologies that power modern websites and web applications.</p>
+  </div>
+</section>
+
+<!-- Frontend Technologies Section -->
+<div class="container my-5">
+  <div class="card">
+    <div class="card-header" style="background: linear-gradient(135deg, #3b82f6, #1d4ed8);">
+      <h2 class="mb-0 text-white">Frontend Technologies</h2>
+    </div>
+    <div class="card-body" style="background: #1f1f1f;">
+      <p class="text-white mb-4">Frontend technologies create the user interface and experience that visitors interact with in their web browsers. These four core technologies work together to build modern, responsive websites.</p>
+      
+      <div class="row g-4">
+        <!-- HTML -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-danger mb-3">HTML - Structure</h4>
+              <p class="small text-white mb-3">HTML provides the basic structure and content of web pages using tags to define headings, paragraphs, links, and other elements.</p>
+              
+              <h6 class="text-danger">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #ef4444; font-size: 12px; margin-bottom: 10px;">&lt;h1&gt;My Website&lt;/h1&gt;
+&lt;p&gt;Welcome to my site!&lt;/p&gt;
+&lt;a href="#about"&gt;Learn More&lt;/a&gt;</pre>
+              
+              <h6 class="text-danger">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <h1 style="margin: 0 0 10px 0; font-size: 18px; color: white;">My Website</h1>
+                <p style="margin: 0 0 10px 0; color: white;">Welcome to my site!</p>
+                <a href="#about" style="color: #ef4444; text-decoration: none;">Learn More</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CSS -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-info mb-3">CSS - Styling</h4>
+              <p class="small text-white mb-3">CSS controls the visual appearance of HTML elements including colors, fonts, spacing, and layout arrangements.</p>
+              
+              <h6 class="text-info">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #0dcaf0; font-size: 12px; margin-bottom: 10px;">h1 { 
+  color: blue; 
+  text-align: center; 
+}
+.button { 
+  background: red; 
+  padding: 10px; 
+}</pre>
+              
+              <h6 class="text-info">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <h1 style="color: blue; text-align: center; margin: 0 0 10px 0; font-size: 16px;">Styled Heading</h1>
+                <div style="background: red; padding: 8px; color: white; display: inline-block; border-radius: 4px;">Styled Button</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-warning mb-3">JavaScript - Interactivity</h4>
+              <p class="small text-white mb-3">JavaScript adds dynamic behavior and interactivity to websites, allowing responses to user actions and real-time content updates.</p>
+              
+              <h6 class="text-warning">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #ffc107; font-size: 12px; margin-bottom: 10px;">function calculateAge(birthYear) {
+  return 2025 - birthYear;
+}
+calculateAge(2005);</pre>
+              
+              <h6 class="text-warning">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="color: #ffc107; font-family: monospace;">Age: 20 years old</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bootstrap -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="mb-3" style="color: #a78bfa;">Bootstrap - Framework</h4>
+              <p class="small mb-3" style="color: white;">Bootstrap provides pre-built components and responsive grid systems for faster development with consistent design patterns.</p>
+              
+              <h6 style="color: #a78bfa;">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #a78bfa; font-size: 12px; margin-bottom: 10px;">&lt;div class="row"&gt;
+  &lt;div class="col-6"&gt;Left&lt;/div&gt;
+  &lt;div class="col-6"&gt;Right&lt;/div&gt;
+&lt;/div&gt;</pre>
+              
+              <h6 style="color: #a78bfa;">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="display: flex; gap: 10px;">
+                  <div style="background: #7952b3; color: white; padding: 8px; border-radius: 4px; flex: 1; text-align: center; font-size: 12px;">Left</div>
+                  <div style="background: #7952b3; color: white; padding: 8px; border-radius: 4px; flex: 1; text-align: center; font-size: 12px;">Right</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Backend Technologies Section -->
+<div class="container my-5">
+  <div class="card">
+    <div class="card-header" style="background: linear-gradient(135deg, #059669, #047857);">
+      <h2 class="mb-0 text-white">Backend Technologies</h2>
+    </div>
+    <div class="card-body" style="background: #1f1f1f;">
+      <p class="text-white mb-4">Backend technologies handle server-side operations, data management, and application logic that users don't see but are essential for web application functionality.</p>
+      
+      <div class="row g-4">
+        <!-- Server -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-success mb-3">Server - Infrastructure</h4>
+              <p class="small text-white mb-3">Servers host web applications and handle incoming HTTP requests from browsers, processing them and sending back appropriate responses.</p>
+              
+              <h6 class="text-success">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #22c55e; font-size: 12px; margin-bottom: 10px;">HTTP Request:
+GET /api/users
+Host: mywebsite.com
+Accept: application/json</pre>
+              
+              <h6 class="text-success">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="color: #22c55e; font-family: monospace; font-size: 12px;">HTTP/1.1 200 OK<br>Content-Type: application/json<br>Server response sent</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Database -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-success mb-3">Database - Data Storage</h4>
+              <p class="small text-white mb-3">Databases store and organize application data like user accounts, posts, and products in structured tables with relationships.</p>
+              
+              <h6 class="text-success">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #22c55e; font-size: 12px; margin-bottom: 10px;">SELECT name, email 
+FROM users 
+WHERE age = 20;</pre>
+              
+              <h6 class="text-success">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="color: #22c55e; font-family: monospace; font-size: 12px;">name: Sulav Sapkota<br>email: sulav@example.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- API -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-success mb-3">API - Communication</h4>
+              <p class="small text-white mb-3">APIs enable communication between frontend and backend systems, defining how data is requested, processed, and returned.</p>
+              
+              <h6 class="text-success">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #22c55e; font-size: 12px; margin-bottom: 10px;">app.get('/api/profile', (req, res) => {
+  res.json({
+    name: "Sulav",
+    status: "Active"
+  });
+});</pre>
+              
+              <h6 class="text-success">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="color: #22c55e; font-family: monospace; font-size: 12px;">{"name": "Sulav", "status": "Active"}</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Authentication -->
+        <div class="col-md-6">
+          <div class="card h-100" style="background: #2a2a2a; border: 1px solid #333;">
+            <div class="card-body">
+              <h4 class="text-success mb-3">Security - User Management</h4>
+              <p class="small text-white mb-3">Backend systems handle user authentication, authorization, and data validation to protect applications and user information.</p>
+              
+              <h6 class="text-success">Example:</h6>
+              <pre style="background: #1e1e1e; padding: 10px; border-radius: 4px; color: #22c55e; font-size: 12px; margin-bottom: 10px;">function authenticateUser(email, password) {
+  if (validateCredentials(email, password)) {
+    return generateToken();
+  }
+  return "Access denied";
+}</pre>
+              
+              <h6 class="text-success">Output:</h6>
+              <div style="background: #333; padding: 10px; border-radius: 4px;">
+                <div style="color: #22c55e; font-family: monospace; font-size: 12px;">User authenticated successfully<br>Token: abc123xyz</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <p>© 2025 Sulav Sapkota | CET138 Full Stack Development Portfolio</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

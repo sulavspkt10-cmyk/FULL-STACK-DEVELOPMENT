@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript | Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background: #121212; color: #eaeaea; }
+    .navbar { background: #1f1f1f !important; }
+    .content { padding: 100px 20px; }
+    pre { background: #1e1e1e; padding: 15px; border-radius: 8px; color: #ffc107; }
+    footer { background: #1a1a1a; color: #bbb; padding: 20px 0; text-align: center; }
+    .text-warning { color: #ffc107; }
+    .example-output { 
+      background: #2a2a2a; 
+      padding: 15px; 
+      border-radius: 8px; 
+      border-left: 4px solid #ffc107; 
+      margin: 15px 0; 
+      color: #eaeaea; /* Ensure text is visible */
+    }
+    .card { 
+      background: #1f1f1f; 
+      border: 1px solid #333; 
+      color: #eaeaea; 
+    }
+    .card-header { 
+      background: #2a2a2a; 
+      border-bottom: 1px solid #333; 
+    }
+    .btn-warning {
+      background: #ffc107;
+      border-color: #ffc107;
+      color: #1e1e1e;
+      font-weight: bold;
+    }
+    .btn-warning:hover {
+      background: #ffcd39;
+      border-color: #ffcd39;
+      color: #1e1e1e;
+    }
+    
+    .js-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: #f7df1e;
+      border-radius: 8px;
+      color: #1e1e1e;
+      font-weight: bold;
+      font-size: 20px;
+      margin-right: 10px;
+      box-shadow: 0 2px 10px rgba(247, 223, 30, 0.3);
+    }
+
+    .js-logo-large {
+      width: 60px;
+      height: 60px;
+      font-size: 28px;
+      margin-right: 15px;
+    }
+
+    /* Fixed visibility issues */
+    .navbar-nav .nav-link {
+      color: #eaeaea !important;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #ffc107 !important;
+    }
+
+    /* Ensure all card content is visible */
+    .card-body p, 
+    .card-body li,
+    .card-body strong,
+    .card-body .small {
+      color: #eaeaea;
+    }
+
+    /* Fix text-white classes that might not be visible */
+    .text-white {
+      color: #eaeaea !important;
+    }
+
+    /* Ensure form labels are visible */
+    .form-label {
+      color: #eaeaea;
+      font-weight: 500;
+    }
+
+    /* Fix placeholder text visibility */
+    .form-control::placeholder {
+      color: #888;
+    }
+
+    /* Ensure all text in summary section is visible */
+    .card-body .small {
+      color: #eaeaea !important;
+    }
+
+    /* Fix any remaining text visibility issues */
+    h3, h5 {
+      color: #eaeaea;
+    }
+
+    /* Ensure monospace text in outputs is visible */
+    .example-output div[style*="font-family: monospace"] {
+      color: #eaeaea !important;
+    }
+
+    .example-output div[style*="font-family: monospace"] div {
+      color: #eaeaea !important;
+    }
+
+    /* Form controls styling for dark theme */
+    .form-control {
+      background: #1e1e1e !important;
+      border: 1px solid #333 !important;
+      color: #eaeaea !important;
+    }
+
+    .form-control:focus {
+      background: #1e1e1e !important;
+      border-color: #ffc107 !important;
+      box-shadow: 0 0 0 0.2rem rgba(255, 193, 7, 0.25) !important;
+      color: #eaeaea !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="index.html">
+      <div class="js-logo">JS</div>
+      Portfolio
+    </a>
+  </div>
+</nav>
+
+<div class="container content">
+  <h1 class="fw-bold text-warning mb-4 d-flex align-items-center">
+    <div class="js-logo js-logo-large">JS</div>
+    JavaScript Fundamentals
+  </h1>
+  <p class="lead mb-5">JavaScript makes websites interactive. It's the programming language that brings life to web pages.</p>
+
+  <!-- Variables and Data Types -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        Variables & Data Types
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="mb-3">
+        Variables store data in JavaScript. Use <strong>let</strong> for changeable values, 
+        <strong>const</strong> for constants, and avoid <strong>var</strong> in modern code. 
+        JavaScript has different data types like strings (text), numbers, booleans (true/false), and arrays (lists).
+      </p>
+      <pre>let name = "Sulav Sapkota";
+const age = 20;
+let skills = ["HTML", "CSS", "JavaScript"];
+let isStudent = true;</pre>
+
+      <div class="example-output">
+        <div style="color: #ffc107; font-weight: bold; margin-bottom: 8px;">Output:</div>
+        <div style="font-family: monospace; color: #eaeaea;">
+          <div>name = "Sulav Sapkota"</div>
+          <div>age = 20</div>
+          <div>skills = ["HTML", "CSS", "JavaScript"]</div>
+          <div>isStudent = true</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Functions -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        Functions
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="mb-3">
+        Functions are reusable blocks of code that perform specific tasks. You can pass data to functions 
+        (parameters) and get results back (return values). Functions help organize code and avoid repetition. 
+        Modern JavaScript also supports arrow functions for shorter syntax.
+      </p>
+      <pre>function greetUser(name) {
+    return `Hello, ${name}! Welcome to JavaScript.`;
+}
+
+function calculateAge(birthYear) {
+    return new Date().getFullYear() - birthYear;
+}</pre>
+
+      <div class="example-output">
+        <div style="color: #ffc107; font-weight: bold; margin-bottom: 8px;">Output:</div>
+        <div style="font-family: monospace; color: #eaeaea;">
+          <div>Hello, Sulav! Welcome to JavaScript.</div>
+          <div>Age calculated: 20 years old</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Arrays -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        Arrays
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="mb-3">
+        Arrays store multiple values in a single variable, like a list. You can add items with 
+        <strong>push()</strong>, remove items, and transform all items using methods like 
+        <strong>map()</strong>. Arrays are essential for handling collections of data like user lists or product catalogs.
+      </p>
+      <pre>let fruits = ["apple", "banana", "orange"];
+fruits.push("grape");
+let upperFruits = fruits.map(fruit => fruit.toUpperCase());</pre>
+
+      <div class="example-output">
+        <div style="color: #ffc107; font-weight: bold; margin-bottom: 8px;">Output:</div>
+        <div style="font-family: monospace; color: #eaeaea;">
+          <div>Original: ["apple", "banana", "orange", "grape"]</div>
+          <div>Length: 4</div>
+          <div>Uppercase: ["APPLE", "BANANA", "ORANGE", "GRAPE"]</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Objects -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        Objects
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="mb-3">
+        Objects group related data and functions together. They use key-value pairs to store information, 
+        like a person's name and age. Objects can also have methods (functions) that work with their data. 
+        This is the foundation of object-oriented programming in JavaScript.
+      </p>
+      <pre>let person = {
+    name: "Sulav",
+    age: 20,
+    introduce() {
+        return `Hi, I'm ${this.name}, age ${this.age}`;
+    }
+};</pre>
+
+      <div class="example-output">
+        <div style="color: #ffc107; font-weight: bold; margin-bottom: 8px;">Output:</div>
+        <div style="font-family: monospace; color: #eaeaea;">
+          <div>person.name = "Sulav"</div>
+          <div>person.age = 20</div>
+          <div>person.introduce() = "Hi, I'm Sulav, age 20"</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Interactive Demo -->
+  <div class="card mb-4">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        Interactive Demo
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="mb-3">
+        This demo combines variables, functions, and conditional logic to create an interactive age calculator. 
+        It shows how JavaScript can process user input, perform calculations, and display dynamic results. 
+        This is a practical example of how JavaScript makes websites interactive.
+      </p>
+      <div class="row">
+        <div class="col-md-6">
+          <div class="mb-3">
+            <label for="user-name" class="form-label">Enter your name:</label>
+            <input type="text" class="form-control" id="user-name" placeholder="Your name...">
+          </div>
+          <div class="mb-3">
+            <label for="birth-year" class="form-label">Enter birth year:</label>
+            <input type="number" class="form-control" id="birth-year" placeholder="e.g. 2000">
+          </div>
+          <button class="btn btn-warning" onclick="runDemo()">Calculate Age</button>
+        </div>
+        <div class="col-md-6">
+          <div id="demo-output" style="background: #1e1e1e; padding: 20px; border-radius: 8px; border: 1px solid #ffc107; min-height: 120px;">
+            <div style="color: #ffc107; text-align: center;">
+              <em>Enter your details and click "Calculate Age"</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Summary -->
+  <div class="card">
+    <div class="card-header">
+      <h3 class="text-warning mb-0">
+        JavaScript Summary
+      </h3>
+    </div>
+    <div class="card-body">
+      <p class="lead">JavaScript is essential for web development because it enables:</p>
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <div class="h-100 p-3" style="background: rgba(255, 193, 7, 0.1); border-radius: 8px;">
+            <h5>Interactivity</h5>
+            <p class="small mb-0" style="color: #eaeaea;">Handle user events like clicks, form submissions, and keyboard input. Make websites respond to user actions in real-time.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="h-100 p-3" style="background: rgba(255, 193, 7, 0.1); border-radius: 8px;">
+            <h5>Logic</h5>
+            <p class="small mb-0" style="color: #eaeaea;">Process data, make decisions with if-else statements, loop through arrays, and implement complex business logic.</p>
+          </div>
+        </div>
+        <div class="col-md-4 mb-3">
+          <div class="h-100 p-3" style="background: rgba(255, 193, 7, 0.1); border-radius: 8px;">
+            <h5>Web APIs</h5>
+            <p class="small mb-0" style="color: #eaeaea;">Connect to servers, fetch data from databases, send emails, process payments, and integrate with external services.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2025 Sulav Sapkota | JavaScript Section</p>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+<script>
+  function runDemo() {
+    const name = document.getElementById('user-name').value;
+    const birthYear = parseInt(document.getElementById('birth-year').value);
+    const currentYear = new Date().getFullYear();
+    
+    if (!name || !birthYear) {
+      document.getElementById('demo-output').innerHTML = `
+        <div style="color: #ff6b6b; text-align: center;">
+          Please enter both name and birth year!
+        </div>
+      `;
+      return;
+    }
+    
+    const age = currentYear - birthYear;
+    const stage = age < 18 ? "Minor" : age < 60 ? "Adult" : "Senior";
+    
+    document.getElementById('demo-output').innerHTML = `
+      <div style="color: #ffc107; font-size: 1.2rem; font-weight: bold; margin-bottom: 10px;">
+        Hello, ${name}!
+      </div>
+      <div style="color: #eaeaea;">
+        You are <strong>${age}</strong> years old<br>
+        Life stage: <strong>${stage}</strong><br>
+        Born in: <strong>${birthYear}</strong>
+      </div>
+    `;
+  }
+</script>
+</body>
+</html>

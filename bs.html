@@ -1,0 +1,614 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bootstrap | Portfolio</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { 
+      background: #121212; 
+      color: #eaeaea; 
+    }
+    .navbar { 
+      background: #1f1f1f !important; 
+    }
+    .content { 
+      padding: 100px 20px; 
+    }
+    pre { 
+      background: #1e1e1e; 
+      padding: 15px; 
+      border-radius: 8px; 
+      color: #a78bfa; 
+    }
+    footer { 
+      background: #1a1a1a; 
+      color: #bbb; 
+      padding: 20px 0; 
+      text-align: center; 
+    }
+    .text-purple { 
+      color: #a78bfa; 
+    }
+    .example-output { 
+      background: #2a2a2a; 
+      padding: 15px; 
+      border-radius: 8px; 
+      border-left: 4px solid #a78bfa; 
+      margin: 15px 0; 
+      color: #eaeaea; /* Ensure text is visible */
+    }
+    .card { 
+      background: #1f1f1f; 
+      border: 1px solid #333; 
+      color: #eaeaea; 
+    }
+    .card-header { 
+      background: #2a2a2a; 
+      border-bottom: 1px solid #333; 
+    }
+    table { 
+      color: #eaeaea; 
+    }
+    .table-dark { 
+      --bs-table-bg: #1f1f1f; 
+      --bs-table-border-color: #333; 
+    }
+    .form-control, .form-select {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #eaeaea;
+    }
+    .form-control:focus, .form-select:focus {
+      background: #1e1e1e;
+      border-color: #a78bfa;
+      box-shadow: 0 0 0 0.2rem rgba(167, 139, 250, 0.25);
+      color: #eaeaea;
+    }
+    .btn-primary {
+      background: #a78bfa;
+      border-color: #a78bfa;
+    }
+    .btn-primary:hover {
+      background: #8b5cf6;
+      border-color: #8b5cf6;
+    }
+
+    .bootstrap-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, #7952b3 0%, #563d7c 100%);
+      border-radius: 8px;
+      color: white;
+      font-weight: bold;
+      font-size: 20px;
+      margin-right: 10px;
+      box-shadow: 0 2px 10px rgba(121, 82, 179, 0.3);
+    }
+
+    .bootstrap-logo-large {
+      width: 60px;
+      height: 60px;
+      font-size: 28px;
+      margin-right: 15px;
+    }
+
+    .grid-demo .col-example {
+      background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+      color: white;
+      padding: 20px;
+      margin: 5px 0;
+      border-radius: 8px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .component-showcase {
+      background: #2a2a2a;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 15px 0;
+    }
+
+    .btn-custom {
+      background: linear-gradient(45deg, #a78bfa, #8b5cf6);
+      border: none;
+      color: white;
+    }
+
+    .btn-custom:hover {
+      background: linear-gradient(45deg, #8b5cf6, #7c3aed);
+      color: white;
+    }
+
+    .card-custom {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      color: #eaeaea;
+    }
+
+    .responsive-demo {
+      background: #2a2a2a;
+      border-radius: 8px;
+      padding: 15px;
+      margin: 5px;
+      text-align: center;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+    }
+
+    .breakpoint-xs { background: #ef4444; }
+    .breakpoint-sm { background: #f97316; }
+    .breakpoint-md { background: #eab308; }
+    .breakpoint-lg { background: #22c55e; }
+    .breakpoint-xl { background: #3b82f6; }
+    .breakpoint-xxl { background: #8b5cf6; }
+
+    .utility-demo {
+      background: #2a2a2a;
+      padding: 15px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+
+    /* Fixed visibility issues */
+    .navbar-nav .nav-link {
+      color: #eaeaea !important;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #a78bfa !important;
+    }
+
+    /* Ensure all card content is visible */
+    .card-body p, 
+    .card-body li,
+    .card-body strong,
+    .card-body .small {
+      color: #eaeaea;
+    }
+
+    /* Fix text-white classes that might not be visible */
+    .text-white {
+      color: #eaeaea !important;
+    }
+
+    /* Ensure form labels are visible */
+    .form-label {
+      color: #eaeaea;
+      font-weight: 500;
+    }
+
+    .form-check-label {
+      color: #eaeaea !important;
+    }
+
+    /* Fix placeholder text visibility */
+    .form-control::placeholder {
+      color: #888;
+    }
+
+    /* Ensure all text in summary section is visible */
+    .card-body .small {
+      color: #eaeaea !important;
+    }
+
+    /* Fix any remaining text visibility issues */
+    h5, h6 {
+      color: #eaeaea;
+    }
+
+    .component-showcase p {
+      color: #eaeaea;
+    }
+
+    .utility-demo p {
+      color: #eaeaea;
+    }
+
+    /* Override Bootstrap's text color utilities to ensure visibility */
+    .text-muted {
+      color: #888 !important;
+    }
+
+    .text-success {
+      color: #22c55e !important;
+    }
+
+    .text-danger {
+      color: #ef4444 !important;
+    }
+
+    .text-primary {
+      color: #a78bfa !important;
+    }
+
+    .text-info {
+      color: #06b6d4 !important;
+    }
+
+    .text-warning {
+      color: #eab308 !important;
+    }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+  <div class="container">
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+      <div class="bootstrap-logo">B</div>
+      Portfolio
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#grid">Grid System</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#components">Components</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#responsive">Responsive</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#utilities">Utilities</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<div class="container content">
+  <h1 class="fw-bold text-purple mb-4 d-flex align-items-center">
+    <div class="bootstrap-logo bootstrap-logo-large">B</div>
+    Bootstrap
+  </h1>
+  <p class="lead mb-5">
+    Bootstrap is a powerful CSS framework that accelerates web development with responsive design, 
+    pre-built components, and utility classes. It provides a consistent foundation for building 
+    modern, mobile-first websites quickly and efficiently.
+  </p>
+
+  <!-- Grid System -->
+  <section id="grid" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-purple">
+          Grid System
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Bootstrap's grid system uses a 12-column layout with containers, rows, and columns. It's built on 
+          flexbox and provides responsive breakpoints for different screen sizes. The grid automatically 
+          adapts content based on available space, making it easy to create layouts that work on all devices.
+        </p>
+        
+        <div class="grid-demo mb-4">
+          <div class="row">
+            <div class="col-md-6">
+              <div class="col-example">col-md-6</div>
+            </div>
+            <div class="col-md-6">
+              <div class="col-example">col-md-6</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-4">
+              <div class="col-example">col-md-4</div>
+            </div>
+            <div class="col-md-4">
+              <div class="col-example">col-md-4</div>
+            </div>
+            <div class="col-md-4">
+              <div class="col-example">col-md-4</div>
+            </div>
+          </div>
+          <div class="row">
+            <div class="col-md-3">
+              <div class="col-example">col-3</div>
+            </div>
+            <div class="col-md-6">
+              <div class="col-example">col-6</div>
+            </div>
+            <div class="col-md-3">
+              <div class="col-example">col-3</div>
+            </div>
+          </div>
+        </div>
+
+        <pre>&lt;div class="container"&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-6"&gt;Column 1&lt;/div&gt;
+    &lt;div class="col-md-6"&gt;Column 2&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class="row"&gt;
+    &lt;div class="col-md-4"&gt;Column 1&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;Column 2&lt;/div&gt;
+    &lt;div class="col-md-4"&gt;Column 3&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+        
+        <div class="example-output">
+          <strong>Simple Grid Program:</strong> This layout demonstrates a basic container with rows and columns 
+          that automatically adjust to screen size. The grid uses a 12-column system where columns can span 
+          different widths.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Components -->
+  <section id="components" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-purple">
+          Components
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Bootstrap components are pre-built UI elements like buttons, cards, and forms. They follow consistent 
+          design patterns and can be easily customized with modifier classes. Components save development time 
+          and ensure design consistency across your entire website.
+        </p>
+
+        <h5>Buttons</h5>
+        <p class="small mb-3">Interactive elements that trigger actions when clicked. Bootstrap provides various button styles and sizes.</p>
+        <div class="component-showcase">
+          <button type="button" class="btn btn-primary me-2">Primary</button>
+          <button type="button" class="btn btn-secondary me-2">Secondary</button>
+          <button type="button" class="btn btn-success me-2">Success</button>
+          <button type="button" class="btn btn-custom me-2">Custom</button>
+          <button type="button" class="btn btn-outline-light">Outline</button>
+        </div>
+
+        <h5 class="mt-4">Cards</h5>
+        <p class="small mb-3">Flexible content containers with optional headers, bodies, and footers. Perfect for displaying information in organized blocks.</p>
+        <div class="component-showcase">
+          <div class="row">
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title text-purple">Card 1</h5>
+                  <p class="card-text">Interactive card with hover effects.</p>
+                  <a href="#" class="btn btn-custom btn-sm">Learn More</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title text-purple">Card 2</h5>
+                  <p class="card-text">Bootstrap cards are flexible containers.</p>
+                  <a href="#" class="btn btn-custom btn-sm">Explore</a>
+                </div>
+              </div>
+            </div>
+            <div class="col-md-4">
+              <div class="card card-custom">
+                <div class="card-body">
+                  <h5 class="card-title text-purple">Card 3</h5>
+                  <p class="card-text">Perfect for content organization.</p>
+                  <a href="#" class="btn btn-custom btn-sm">Discover</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <h5 class="mt-4">Forms</h5>
+        <p class="small mb-3">Bootstrap provides form controls and validation styles for user input.</p>
+        <div class="component-showcase">
+          <form>
+            <div class="mb-3">
+              <label for="email" class="form-label">Email address</label>
+              <input type="email" class="form-control" id="email" placeholder="Enter email">
+            </div>
+            <div class="mb-3">
+              <label for="password" class="form-label">Password</label>
+              <input type="password" class="form-control" id="password" placeholder="Password">
+            </div>
+            <div class="mb-3 form-check">
+              <input type="checkbox" class="form-check-input" id="remember">
+              <label class="form-check-label" for="remember">Remember me</label>
+            </div>
+            <button type="submit" class="btn btn-custom">Submit</button>
+          </form>
+        </div>
+
+        <pre>&lt;div class="card"&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h5 class="card-title"&gt;Card Title&lt;/h5&gt;
+    &lt;p class="card-text"&gt;Card content goes here&lt;/p&gt;
+    &lt;a href="#" class="btn btn-primary"&gt;Action&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</pre>
+
+        <div class="example-output">
+          <strong>Simple Card Program:</strong> This creates a basic information card with title, content, and 
+          action button - perfect for product listings or blog previews.
+        </div>
+
+        <pre>&lt;form&gt;
+  &lt;div class="mb-3"&gt;
+    &lt;label for="email" class="form-label"&gt;Email&lt;/label&gt;
+    &lt;input type="email" class="form-control" id="email"&gt;
+  &lt;/div&gt;
+  &lt;button type="submit" class="btn btn-primary"&gt;Submit&lt;/button&gt;
+&lt;/form&gt;</pre>
+
+        <div class="example-output">
+          <strong>Simple Form Program:</strong> This creates a user-friendly contact form with proper labels 
+          and validation-ready inputs.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Responsive Design -->
+  <section id="responsive" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-purple">
+          Responsive Design
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Responsive design ensures your website looks great on all devices. Bootstrap uses breakpoints 
+          (specific screen widths) to automatically adjust layouts. Content reorganizes itself from desktop 
+          to tablet to mobile without extra code.
+        </p>
+
+        <div class="row mb-4">
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-xs">XS: &lt;576px</div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-sm">SM: ≥576px</div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-md">MD: ≥768px</div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-lg">LG: ≥992px</div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-xl">XL: ≥1200px</div>
+          </div>
+          <div class="col-12 col-sm-6 col-md-4 col-lg-3 col-xl-2">
+            <div class="responsive-demo breakpoint-xxl">XXL: ≥1400px</div>
+          </div>
+        </div>
+
+        <pre>&lt;div class="col-12 col-sm-6 col-md-4 col-lg-3"&gt;
+  Responsive column that changes size at different breakpoints
+&lt;/div&gt;</pre>
+
+        <div class="example-output">
+          <strong>Simple Responsive Program:</strong> The columns above automatically stack on mobile and 
+          spread horizontally on larger screens. <strong>Resize your browser</strong> to see the responsive 
+          behavior in action!
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Utility Classes -->
+  <section id="utilities" class="mb-5">
+    <div class="card">
+      <div class="card-header">
+        <h2 class="h4 mb-0 text-purple">
+          Utility Classes
+        </h2>
+      </div>
+      <div class="card-body">
+        <p class="mb-3">
+          Utility classes are single-purpose CSS classes that apply one specific style. Instead of writing 
+          custom CSS, you can use utilities like 'p-3' for padding or 'text-center' for centered text. 
+          This speeds up development and keeps styling consistent.
+        </p>
+
+        <h5>Spacing Utilities</h5>
+        <p class="small mb-2">Control padding (p) and margin (m) with number values (0-5)</p>
+        <div class="utility-demo">
+          <div class="p-3 mb-2 bg-primary text-white rounded">Padding: p-3</div>
+          <div class="m-3 p-2 bg-success text-white rounded">Margin: m-3</div>
+          <div class="mt-4 p-2 bg-warning text-white rounded">Margin Top: mt-4</div>
+        </div>
+
+        <h5 class="mt-4">Display & Positioning</h5>
+        <p class="small mb-2">Use flexbox utilities for quick layouts and alignment</p>
+        <div class="utility-demo">
+          <div class="d-flex justify-content-between align-items-center p-3 bg-info text-white rounded">
+            <span>Flexbox</span>
+            <span>Utilities</span>
+          </div>
+          <div class="text-center p-3 mt-2 bg-secondary text-white rounded">Centered Text</div>
+        </div>
+
+        <h5 class="mt-4">Typography & Colors</h5>
+        <p class="small mb-2">Control font sizes, weights, and colors without custom CSS</p>
+        <div class="utility-demo">
+          <p class="fs-1 fw-bold text-primary">Large Bold Text</p>
+          <p class="fs-6 text-muted">Small Muted Text</p>
+          <p class="text-success">Success Color</p>
+          <p class="text-danger">Danger Color</p>
+        </div>
+
+        <pre>&lt;div class="d-flex justify-content-center align-items-center p-4 bg-primary text-white rounded"&gt;
+  Quick centered flexbox layout
+&lt;/div&gt;
+
+&lt;p class="fs-3 fw-bold text-success mt-4"&gt;
+  Large green bold text
+&lt;/p&gt;</pre>
+
+        <div class="example-output">
+          <strong>Simple Utility Program:</strong> These utility classes create styled layouts instantly - 
+          no custom CSS required. Perfect for rapid prototyping and consistent designs.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary -->
+  <section class="mb-5">
+    <div class="card border-0" style="background: linear-gradient(135deg, #1f1f1f, #2a2a2a);">
+      <div class="card-body text-center">
+        <h2 class="text-purple mb-4">
+          Understanding Bootstrap
+        </h2>
+        <p class="lead mb-4">
+          Bootstrap provides a <strong>comprehensive framework</strong> for building responsive, 
+          modern websites with consistent design patterns and efficient development workflows.
+        </p>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(167, 139, 250, 0.1); border-radius: 8px;">
+              <h5>Speed</h5>
+              <p class="small mb-0">Bootstrap accelerates development with pre-built components and utility classes, reducing the need for custom CSS and ensuring consistency.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(167, 139, 250, 0.1); border-radius: 8px;">
+              <h5>Responsive</h5>
+              <p class="small mb-0">Mobile-first design with built-in responsive breakpoints ensures your website works perfectly on all devices and screen sizes.</p>
+            </div>
+          </div>
+          <div class="col-md-4 mb-3">
+            <div class="h-100 p-3" style="background: rgba(167, 139, 250, 0.1); border-radius: 8px;">
+              <h5>Consistent</h5>
+              <p class="small mb-0">Standardized components and design patterns create cohesive user experiences while maintaining flexibility for customization.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="container">
+    <p class="mb-0">
+      Bootstrap Framework Demonstration - Building responsive websites with efficiency and consistency
+    </p>
+  </div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
